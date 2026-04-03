@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klinik Sartika Lamongan - Layanan Kesehatan Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- AOS Library for Scroll Animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        .brand-red { color: #e11d48; }
+        .bg-brand-red { background-color: #e11d48; }
+        .bg-brand-black { background-color: #111827; }
+        .border-brand-red { border-color: #e11d48; }
+
+        .hero-overlay {
+            background: linear-gradient(to right, rgba(17, 24, 39, 0.95), rgba(17, 24, 39, 0.4));
+        }
+
+        /* Custom Navigation Animation */
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 0;
+            color: #374151;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover {
+            color: #e11d48;
+            transform: translateY(-2px);
+        }
+
+        .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #e11d48;
+            transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-item:hover::after {
+            width: 100%;
+        }
+
+        /* Card Float Animation */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-hover:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 40px rgba(225, 29, 72, 0.1);
+        }
+
+        /* Image Zoom Animation */
+        .img-container {
+            overflow: hidden;
+            border-radius: 0.5rem;
+        }
+        .img-container img {
+            transition: transform 0.6s ease;
+        }
+        .img-container:hover img {
+            transform: scale(1.05);
+        }
+
+        .accent-box {
+            border-left: 4px solid #e11d48;
+        }
+
+        /* Custom Pulse for Emergency Icons */
+        .pulse-red {
+            animation: pulse-red 2s infinite;
+        }
+
+        @keyframes pulse-red {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(225, 29, 72, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0); }
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+
+    <!-- Top Bar -->
+    <div class="bg-brand-black py-2 hidden lg:block text-white">
+        <div class="container mx-auto px-6 flex justify-between items-center text-xs font-medium">
+            <div class="flex space-x-6">
+                <span class="flex items-center"><i class="fas fa-phone-alt brand-red mr-2 animate-bounce"></i>Gawat Darurat: 0857-3059-1047</span>
+                <span class="flex items-center"><i class="fas fa-envelope brand-red mr-2"></i>kontak@kliniksartika.com</span>
+            </div>
+            <div class="flex space-x-4">
+                <a href="#" class="hover:text-red-500 transition-colors">Pusat Bantuan</a>
+                <a href="#" class="hover:text-red-500 transition-colors">ID | EN</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 w-full z-50 bg-white/90 backdrop-blur-md shadow-md border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3 group cursor-pointer">
+                <div class="w-12 h-12 bg-brand-red rounded flex items-center justify-center text-white text-2xl shadow-lg shadow-red-500/20 group-hover:rotate-12 transition-transform duration-300">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-gray-900 leading-none">KLINIK SARTIKA</h1>
+                    <p class="text-[10px] tracking-[0.2em] font-semibold text-brand-red uppercase">Lamongan</p>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex space-x-8 font-bold text-xs uppercase tracking-widest">
+                <a href="#beranda" class="nav-item">Beranda</a>
+                <a href="#tentang" class="nav-item">Profil</a>
+                <a href="#layanan" class="nav-item">Layanan</a>
+                <a href="#dokter" class="nav-item">Dokter</a>
+                <a href="#fasilitas" class="nav-item">Fasilitas</a>
+            </div>
+
+            <a href="#daftar" class="pulse-red bg-brand-red hover:bg-red-700 text-white px-6 py-2.5 rounded font-bold transition-all flex items-center gap-2 text-xs uppercase tracking-tighter shadow-lg">
+                Pendaftaran <i class="fas fa-arrow-right text-[10px]"></i>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative h-[650px] overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1600" alt="Interior Klinik" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 hero-overlay flex items-center">
+            <div class="container mx-auto px-6">
+                <div class="max-w-2xl text-white space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                    <div class="w-20 h-1 bg-brand-red mb-4" data-aos="stretch-x" data-aos-delay="500"></div>
+                    <h2 class="text-5xl md:text-6xl font-extrabold leading-tight">Kepercayaan Anda Adalah <span class="text-brand-red">Prioritas</span> Kami.</h2>
+                    <p class="text-lg font-light text-gray-300" data-aos="fade-up" data-aos-delay="300">Memberikan pelayanan medis berkualitas tinggi dengan standar profesionalisme terbaik di pusat kota Lamongan.</p>
+                    <div class="flex flex-wrap gap-4 pt-4" data-aos="fade-up" data-aos-delay="600">
+                        <a href="#layanan" class="bg-brand-red hover:bg-red-700 px-10 py-4 rounded font-bold text-sm transition-all uppercase tracking-widest hover:shadow-xl hover:shadow-red-600/40">
+                            Jelajahi Layanan
+                        </a>
+                        <a href="#daftar" class="bg-white text-gray-900 hover:bg-gray-100 px-10 py-4 rounded font-bold text-sm transition-all uppercase tracking-widest shadow-lg">
+                            Daftar Online
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Access -->
+    <section class="relative z-10 -mt-20 container mx-auto px-6" data-aos="fade-up" data-aos-delay="200">
+        <div class="grid md:grid-cols-4 gap-0 shadow-2xl overflow-hidden rounded-lg">
+            <div class="bg-brand-red p-8 text-white text-center hover:bg-red-700 transition-all cursor-pointer group">
+                <i class="fas fa-clock text-3xl mb-4 group-hover:scale-125 transition-transform"></i>
+                <h3 class="font-bold uppercase text-xs tracking-widest">IGD 24 Jam</h3>
+            </div>
+            <div class="bg-brand-black p-8 text-white text-center hover:bg-gray-800 transition-all cursor-pointer group">
+                <i class="fas fa-calendar-check text-3xl mb-4 text-brand-red group-hover:scale-125 transition-transform"></i>
+                <h3 class="font-bold uppercase text-xs tracking-widest">Janji Temu Dokter</h3>
+            </div>
+            <div class="bg-white p-8 text-gray-900 text-center hover:bg-gray-50 transition-all cursor-pointer border-r border-gray-100 group">
+                <i class="fas fa-microscope text-3xl mb-4 brand-red group-hover:scale-125 transition-transform"></i>
+                <h3 class="font-bold uppercase text-xs tracking-widest">Hasil Laboratorium</h3>
+            </div>
+            <div class="bg-white p-8 text-gray-900 text-center hover:bg-gray-50 transition-all cursor-pointer group">
+                <i class="fas fa-pills text-3xl mb-4 brand-red group-hover:scale-125 transition-transform"></i>
+                <h3 class="font-bold uppercase text-xs tracking-widest">Farmasi 24 Jam</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="py-24 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-20 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 bg-brand-red/10 rounded-full z-0 animate-pulse"></div>
+                    <div class="img-container">
+                        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=800" alt="Dokter Kami" class="rounded shadow-2xl relative z-10">
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 bg-brand-black p-10 text-white rounded-lg hidden md:block border-l-8 border-brand-red shadow-2xl" data-aos="zoom-in" data-aos-delay="400">
+                        <p class="text-5xl font-black mb-2">24/7</p>
+                        <p class="text-xs uppercase tracking-widest text-red-500 font-bold">Layanan Darurat</p>
+                    </div>
+                </div>
+                <div class="space-y-6" data-aos="fade-left">
+                    <h4 class="text-brand-red font-bold uppercase tracking-[0.4em] text-xs">Siapa Kami</h4>
+                    <h2 class="text-4xl font-black text-gray-900 leading-tight">Klinik Sartika: Dedikasi Untuk Lamongan Sehat</h2>
+                    <p class="text-gray-600 leading-relaxed text-lg italic">"Kami hadir untuk memastikan setiap warga Lamongan mendapatkan akses kesehatan yang layak, cepat, dan profesional."</p>
+                    <p class="text-gray-600 leading-relaxed">Berdiri di jantung kota Lamongan, Klinik Sartika terus berkembang dengan menambah fasilitas penunjang medis terlengkap, mulai dari spesialis penyakit dalam hingga laboratorium canggih.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
+                        <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-lg accent-box hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-award text-brand-red"></i>
+                            <span class="text-sm font-bold text-gray-700">Layanan Akreditasi</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-gray-50 p-4 rounded-lg accent-box hover:bg-gray-100 transition-colors">
+                            <i class="fas fa-user-shield text-brand-red"></i>
+                            <span class="text-sm font-bold text-gray-700">Privasi Pasien Terjamin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="layanan" class="py-24 bg-brand-black text-white">
+        <div class="container mx-auto px-6 text-center">
+            <div data-aos="fade-down">
+                <h4 class="text-brand-red font-bold uppercase tracking-[0.4em] text-xs mb-4">Layanan Kami</h4>
+                <h2 class="text-3xl md:text-4xl font-black mb-16">Poliklinik & Spesialisasi</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="card-hover group p-8 border border-gray-800 hover:bg-brand-red hover:border-brand-red transition-all duration-500 rounded-xl cursor-pointer" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-brand-red group-hover:bg-white text-white group-hover:text-brand-red rounded-full flex items-center justify-center mx-auto mb-8 transition-colors duration-300">
+                        <i class="fas fa-stethoscope text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Poli Umum</h3>
+                    <p class="text-gray-400 group-hover:text-white text-sm transition-colors">Konsultasi medis harian dengan dokter umum berpengalaman.</p>
+                </div>
+                <div class="card-hover group p-8 border border-gray-800 hover:bg-brand-red hover:border-brand-red transition-all duration-500 rounded-xl cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-gray-800 group-hover:bg-white text-brand-red group-hover:text-brand-red rounded-full flex items-center justify-center mx-auto mb-8 transition-colors duration-300">
+                        <i class="fas fa-heartbeat text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Penyakit Dalam</h3>
+                    <p class="text-gray-400 group-hover:text-white text-sm transition-colors">Pemeriksaan spesifik organ dalam oleh dr. H. R. Cholid, Sp.PD.</p>
+                </div>
+                <div class="card-hover group p-8 border border-gray-800 hover:bg-brand-red hover:border-brand-red transition-all duration-500 rounded-xl cursor-pointer" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-gray-800 group-hover:bg-white text-brand-red group-hover:text-brand-red rounded-full flex items-center justify-center mx-auto mb-8 transition-colors duration-300">
+                        <i class="fas fa-baby-carriage text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Kandungan</h3>
+                    <p class="text-gray-400 group-hover:text-white text-sm transition-colors">Pemeriksaan kehamilan oleh dr. Hj. Sartika, Sp.OG.</p>
+                </div>
+                <div class="card-hover group p-8 border border-gray-800 hover:bg-brand-red hover:border-brand-red transition-all duration-500 rounded-xl cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+                    <div class="w-16 h-16 bg-gray-800 group-hover:bg-white text-brand-red group-hover:text-brand-red rounded-full flex items-center justify-center mx-auto mb-8 transition-colors duration-300">
+                        <i class="fas fa-tooth text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Poli Gigi</h3>
+                    <p class="text-gray-400 group-hover:text-white text-sm transition-colors">Layanan perawatan gigi dan pembersihan karang gigi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Table Section -->
+    <section id="dokter" class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6" data-aos="fade-right">
+                <div>
+                    <h2 class="text-4xl font-black text-gray-900 tracking-tight uppercase">Daftar Jadwal Dokter</h2>
+                    <div class="w-20 h-2 bg-brand-red mt-4"></div>
+                </div>
+                <div class="flex items-center border-2 border-gray-100 rounded-full px-4 py-2 w-full md:w-80 focus-within:border-brand-red transition-colors">
+                    <i class="fas fa-search text-gray-400 mr-3"></i>
+                    <input type="text" placeholder="Cari Spesialisasi..." class="bg-transparent outline-none w-full text-sm">
+                </div>
+            </div>
+
+            <!-- Mobile Scroll Hint -->
+            <div class="md:hidden flex items-center justify-end text-[11px] text-gray-500 mb-3 italic animate-pulse" data-aos="fade-up">
+                <i class="fas fa-arrows-left-right text-brand-red mr-2"></i> Geser tabel ke samping untuk melihat jadwal & tindakan
+            </div>
+
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden border border-gray-100" data-aos="fade-up">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left min-w-[760px]">
+                    <thead class="bg-brand-black text-white uppercase text-xs tracking-widest">
+                        <tr>
+                            <th class="p-6">Nama Dokter</th>
+                            <th class="p-6">Spesialisasi</th>
+                            <th class="p-6">Hari & Jam Praktek</th>
+                            <th class="p-6 text-center">Tindakan</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100 font-medium">
+                        <tr class="hover:bg-red-50 transition-colors group cursor-pointer">
+                            <td class="p-6 font-bold text-gray-900 group-hover:text-brand-red transition-colors">dr. H. R. Cholid, Sp.PD</td>
+                            <td class="p-6"><span class="bg-red-100 text-brand-red px-3 py-1 rounded text-[10px] font-bold">SPESIALIS PENYAKIT DALAM</span></td>
+                            <td class="p-6 text-sm text-gray-600">Senin - Sabtu | 16:00 - Selesai</td>
+                            <td class="p-6 text-center">
+                                <a href="#daftar" class="text-xs font-bold text-brand-red hover:underline uppercase flex items-center justify-center gap-2">
+                                    Booking <i class="fas fa-chevron-right text-[8px]"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-red-50 transition-colors group cursor-pointer">
+                            <td class="p-6 font-bold text-gray-900 group-hover:text-brand-red transition-colors">dr. Hj. Sartika, Sp.OG</td>
+                            <td class="p-6"><span class="bg-gray-100 text-gray-600 px-3 py-1 rounded text-[10px] font-bold">SPESIALIS KANDUNGAN</span></td>
+                            <td class="p-6 text-sm text-gray-600">Sesuai Perjanjian</td>
+                            <td class="p-6 text-center">
+                                <a href="#daftar" class="text-xs font-bold text-brand-red hover:underline uppercase flex items-center justify-center gap-2">
+                                    Booking <i class="fas fa-chevron-right text-[8px]"></i>
+                                </a>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-red-50 transition-colors group cursor-pointer">
+                            <td class="p-6 font-bold text-gray-900 group-hover:text-brand-red transition-colors">dr. Spesialis Anak</td>
+                            <td class="p-6"><span class="bg-red-100 text-brand-red px-3 py-1 rounded text-[10px] font-bold">SPESIALIS ANAK</span></td>
+                            <td class="p-6 text-sm text-gray-600">Selasa & Kamis | 17:00 - Selesai</td>
+                            <td class="p-6 text-center">
+                                <a href="#daftar" class="text-xs font-bold text-brand-red hover:underline uppercase flex items-center justify-center gap-2">
+                                    Booking <i class="fas fa-chevron-right text-[8px]"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="daftar" class="py-24 bg-gray-50 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-gray-100" data-aos="zoom-in">
+                <div class="lg:w-2/5 bg-brand-red p-12 text-white relative">
+                    <div class="relative z-10">
+                        <h3 class="text-3xl font-black mb-6 uppercase tracking-tight">Formulir Pendaftaran</h3>
+                        <p class="text-red-100 mb-12 text-sm leading-relaxed">Silakan lengkapi data Anda dengan benar. Sistem kami akan mengirimkan detail reservasi dan estimasi nomor antrean langsung ke WhatsApp Anda.</p>
+                        
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-4 transition-transform hover:translate-x-2">
+                                <div class="bg-white/20 p-3 rounded-lg shadow-inner"><i class="fas fa-shield-alt"></i></div>
+                                <div>
+                                    <h5 class="font-bold text-xs uppercase tracking-widest mb-1 text-white">Verifikasi BPJS</h5>
+                                    <p class="text-[10px] text-red-200 uppercase">Tersedia untuk rujukan Faskes 1</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 transition-transform hover:translate-x-2">
+                                <div class="bg-white/20 p-3 rounded-lg shadow-inner"><i class="fas fa-headset"></i></div>
+                                <div>
+                                    <h5 class="font-bold text-xs uppercase tracking-widest mb-1 text-white">Butuh Bantuan?</h5>
+                                    <p class="text-[10px] text-red-200 uppercase">Hubungi 0857-3059-1047</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-0 right-0 opacity-10"><i class="fas fa-stethoscope text-[200px]"></i></div>
+                </div>
+
+                <div class="lg:w-3/5 p-12">
+                    <form id="regForm" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="md:col-span-2 space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">Nama Lengkap Sesuai Identitas</label>
+                            <input type="text" required class="w-full border-b-2 border-gray-100 py-4 focus:border-brand-red outline-none transition-all font-medium text-gray-900 focus:bg-red-50/10" placeholder="Contoh: Budi Santoso">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">WhatsApp Aktif</label>
+                            <input type="tel" required class="w-full border-b-2 border-gray-100 py-4 focus:border-brand-red outline-none transition-all font-medium text-gray-900 focus:bg-red-50/10" placeholder="08xxxxxxxx">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">Poliklinik Tujuan</label>
+                            <select required class="w-full border-b-2 border-gray-100 py-4 focus:border-brand-red outline-none transition-all font-medium text-gray-900 bg-transparent cursor-pointer">
+                                <option value="">Pilih Poliklinik</option>
+                                <option>Poli Umum</option>
+                                <option>Poli Penyakit Dalam</option>
+                                <option>Poli Kandungan</option>
+                                <option>Poli Anak</option>
+                                <option>Poli Gigi</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">Metode Pembayaran</label>
+                            <select required class="w-full border-b-2 border-gray-100 py-4 focus:border-brand-red outline-none transition-all font-medium text-gray-900 bg-transparent cursor-pointer">
+                                <option>Pasien Umum</option>
+                                <option>BPJS Kesehatan</option>
+                                <option>Asuransi Swasta</option>
+                            </select>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-[10px] font-black text-gray-400 uppercase tracking-[0.3em]">Tanggal Rencana Kunjungan</label>
+                            <input type="date" required class="w-full border-b-2 border-gray-100 py-4 focus:border-brand-red outline-none transition-all font-medium text-gray-900">
+                        </div>
+                        <div class="md:col-span-2 pt-6">
+                            <button type="submit" class="bg-brand-black hover:bg-gray-800 text-white w-full py-5 rounded-lg font-black uppercase tracking-[0.3em] shadow-xl transition-all transform hover:-translate-y-1 active:scale-95">
+                                Kirim Data Pendaftaran
+                            </button>
+                            <p class="text-center text-[10px] text-gray-400 mt-4 font-bold italic">* Dengan mendaftar, Anda menyetujui syarat & ketentuan layanan kami.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-black text-white pt-24 pb-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1" data-aos="fade-up">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="w-10 h-10 bg-brand-red rounded flex items-center justify-center">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                        <span class="text-xl font-black tracking-tighter">KLINIK SARTIKA</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-loose">Menyediakan pelayanan medis prima selama 24 jam untuk warga Lamongan. Keamanan dan kenyamanan pasien adalah prioritas utama kami.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h4 class="text-white font-black uppercase text-xs tracking-widest mb-10 border-l-4 border-brand-red pl-4">Akses Cepat</h4>
+                    <ul class="space-y-4 text-xs font-bold text-gray-400 uppercase tracking-widest">
+                        <li><a href="#" class="hover:text-brand-red transition-all inline-block hover:translate-x-2">Pusat Dokter</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-all inline-block hover:translate-x-2">Layanan Darurat</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-all inline-block hover:translate-x-2">Fasilitas Medis</a></li>
+                        <li><a href="#" class="hover:text-brand-red transition-all inline-block hover:translate-x-2">Hubungi Kami</a></li>
+                    </ul>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <h4 class="text-white font-black uppercase text-xs tracking-widest mb-10 border-l-4 border-brand-red pl-4">Hubungi Kami</h4>
+                    <ul class="space-y-4 text-sm text-gray-400">
+                        <li class="flex items-center gap-3"><i class="fas fa-map-marker-alt text-brand-red"></i> Jl. Lamongrejo No.100, Lamongan</li>
+                        <li class="flex items-center gap-3"><i class="fas fa-phone-alt text-brand-red"></i> 0857-3059-1047</li>
+                        <li class="flex items-center gap-3"><i class="fab fa-instagram text-brand-red"></i> @kliniksartikalamongan</li>
+                    </ul>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <h4 class="text-white font-black uppercase text-xs tracking-widest mb-10 border-l-4 border-brand-red pl-4">Maps</h4>
+                    <div class="h-40 rounded-lg overflow-hidden grayscale hover:grayscale-0 transition-all border border-gray-800">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3959.025345700732!2d112.4132034!3d-7.1230784!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e77f0b7d7c5a797%3A0xd6027a78d24a4a21!2sKlinik%20Sartika!5e0!3m2!1sid!2sid!4v1700000000000!5m2!1sid!2sid" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-10 flex flex-col md:flex-row justify-between items-center text-[10px] text-gray-600 font-black uppercase tracking-[0.4em]">
+                <p>&copy; 2024 KLINIK SARTIKA LAMONGAN. DIBUAT UNTUK PELAYANAN PRIMA.</p>
+                <div class="flex space-x-8 mt-6 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">Syarat & Ketentuan</a>
+                    <a href="#" class="hover:text-white transition-colors">Privasi</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Popup -->
+    <div id="msgBox" class="fixed inset-0 bg-brand-black/95 hidden items-center justify-center z-[100] p-6 backdrop-blur-sm">
+        <div class="bg-white rounded-xl p-12 max-w-sm w-full text-center shadow-2xl border-t-8 border-brand-red scale-0 transition-transform duration-500" id="msgContent">
+            <div class="w-24 h-24 bg-red-50 text-brand-red rounded-full flex items-center justify-center mx-auto mb-8 animate-bounce">
+                <i class="fas fa-paper-plane text-4xl"></i>
+            </div>
+            <h3 class="text-3xl font-black text-gray-900 mb-2 uppercase tracking-tighter">Terkirim!</h3>
+            <p class="text-gray-500 mb-10 text-xs font-bold leading-relaxed uppercase tracking-widest">Pendaftaran Anda sedang diproses oleh admin. Silakan cek WhatsApp Anda secara berkala.</p>
+            <button onclick="closeMsg()" class="w-full bg-brand-red text-white py-4 rounded font-black uppercase tracking-widest text-xs shadow-lg">Kembali ke Beranda</button>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/6285730591047?text=Halo%20Admin%20Klinik%20Sartika," target="_blank" class="fixed bottom-8 right-8 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-xl hover:scale-110 hover:bg-[#1ebd5a] transition-all duration-300 z-[90] group animate-bounce">
+        <i class="fab fa-whatsapp"></i>
+        <!-- Tooltip -->
+        <span class="absolute top-1/2 -translate-y-1/2 right-20 bg-white text-gray-800 text-xs font-bold px-4 py-2 rounded-lg shadow-lg border border-gray-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none">
+            Hubungi Admin
+            <!-- Triangle pointer -->
+            <span class="absolute top-1/2 -right-1.5 w-3 h-3 bg-white rotate-45 transform -translate-y-1/2 border-t border-r border-gray-100"></span>
+        </span>
+    </a>
+
+    <!-- AOS Script -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+
+        const form = document.getElementById('regForm');
+        const msgBox = document.getElementById('msgBox');
+        const msgContent = document.getElementById('msgContent');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            msgBox.style.display = 'flex';
+            setTimeout(() => {
+                msgContent.style.transform = 'scale(1)';
+            }, 10);
+            form.reset();
+        });
+
+        function closeMsg() {
+            msgContent.style.transform = 'scale(0)';
+            setTimeout(() => {
+                msgBox.style.display = 'none';
+            }, 500);
+        }
+
+        // Smooth scroll adjustment
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                if(this.getAttribute('href') !== '#') {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
